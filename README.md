@@ -39,10 +39,12 @@ I've included sample data for practice. None of this is a real bank statement, j
 2. Go to the "Download Zip" Button.
 3. On Windows, right click and click extract all.
 4. There should be the extracted folder and then one folder that contains all the files. Right click the folder that contains all the files (make sure it is this folder and not the one above it) and click open in terminal.
-5. In your terminal, type npm install. This should install something called "node package manager". This is very common with JavaScript/TypeScript development. Wait for this step to complete.
-6. Type npm run dev. Wait until it says it's running.
-7. Type the localhost link exactly (including the http part) into your browser. This opens a local port that only runs on your PC (not running online).
-8. Confirm the site is running.
-9. To test, go to the folder that you extracted and go to the samples folder. Drag and drop a sample file from your country into the browser.
-10. Follow remaining instructions on the screen to clean up data, view data, and download as a CSV.
-11. Give my repo a star as I continue to develop helpful updates and future applications!
+5. Paste the following command into that terminal and hit return: winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+   (as background. node.js is what will allow us to run this program. IF this fails, go to https://nodejs.org and click "Get Node JS" and click Windows Installer.msi - download and follow the instructions from there)
+6. In your terminal, type npm install. This should install something called "node package manager". This is very common with JavaScript/TypeScript development. Wait for this step to complete.
+7. Type npm run dev. Wait until it says it's running.
+8. Type the localhost link exactly (including the http part) into your browser. This opens a local port that only runs on your PC (not running online).
+9. Confirm the site is running.
+10. To test, go to the folder that you extracted and go to the samples folder. Drag and drop a sample file from your country into the browser.
+11. Follow remaining instructions on the screen to clean up data, view data, and download as a CSV.
+12. Give my repo a star as I continue to develop helpful updates and future applications!
