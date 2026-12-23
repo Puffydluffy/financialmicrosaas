@@ -1,0 +1,15 @@
+Account Name:,Ms J Smith
+Sort Code:,12-34-56
+Account Number:,87654321
+Statement period:,01/03/2026 to 31/03/2026
+
+Txn Date,Transaction Type,Description,Paid out,Paid in,Balance
+01/03/2026,,Opening balance,,,"£2,000.00"
+02/03/2026,DEB,TESCO STORES 3297,£45.20,,"£1,954.80"
+04/03/2026,BGC,CLIENT INVOICE 0042,,"£1,250.00","£3,204.80"
+05/03/2026,DD,BRITISH GAS,£82.00,,"£3,122.80"
+,,REF 99887766 MARCH,,,
+14/03/2026,FPO,RENT MARCH,"£1,100.00",,"£2,022.80"
+Txn Date,Transaction Type,Description,Paid out,Paid in,Balance
+21/03/2026,CPT,CASH MACHINE,(£20.00),,"£2,002.80"
+31/03/2026,,Closing balance,,,"£2,002.80"
