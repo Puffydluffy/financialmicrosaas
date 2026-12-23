@@ -44,8 +44,8 @@ I've included sample data for practice. None of this is a real bank statement, j
 (as background. node.js is what will allow us to run this program. IF this fails, go to https://nodejs.org and click "Get Node JS" and click Windows Installer.msi - download and follow the instructions from there)
 
 6. Close the terminal. Then right click the same folder from step 4 and click open in terminal again.
-7. In your terminal, type npm install. This should install something called "node package manager". This is very common with JavaScript/TypeScript development. Wait for this step to complete.
-8. Type npm run dev. Wait until it says it's running.
+7. In your terminal, type npm install. This downloads the packages the app needs to run, which is very common with JavaScript/TypeScript development. Wait for this step to complete.
+8. Type npm run dev. Wait until it says it's running. If you see an error about scripts being disabled, type npm.cmd install and then npm.cmd run dev instead.
 9. Type the localhost link exactly (including the http part) into your browser. This opens a local port that only runs on your PC (not running online).
 10. Confirm the site is running.
 11. To test, go to the folder that you extracted and go to the samples folder. Drag and drop a sample file from your country into the browser.
