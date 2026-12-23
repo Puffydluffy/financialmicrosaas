@@ -43,10 +43,11 @@ I've included sample data for practice. None of this is a real bank statement, j
 
 (as background. node.js is what will allow us to run this program. IF this fails, go to https://nodejs.org and click "Get Node JS" and click Windows Installer.msi - download and follow the instructions from there)
 
-6. In your terminal, type npm install. This should install something called "node package manager". This is very common with JavaScript/TypeScript development. Wait for this step to complete.
-7. Type npm run dev. Wait until it says it's running.
-8. Type the localhost link exactly (including the http part) into your browser. This opens a local port that only runs on your PC (not running online).
-9. Confirm the site is running.
-10. To test, go to the folder that you extracted and go to the samples folder. Drag and drop a sample file from your country into the browser.
-11. Follow remaining instructions on the screen to clean up data, view data, and download as a CSV.
-12. Give my repo a star as I continue to develop helpful updates and future applications!
+6. Close the terminal. Then right click the same folder from step 4 and click open in terminal again.
+7. In your terminal, type npm install. This should install something called "node package manager". This is very common with JavaScript/TypeScript development. Wait for this step to complete.
+8. Type npm run dev. Wait until it says it's running.
+9. Type the localhost link exactly (including the http part) into your browser. This opens a local port that only runs on your PC (not running online).
+10. Confirm the site is running.
+11. To test, go to the folder that you extracted and go to the samples folder. Drag and drop a sample file from your country into the browser.
+12. Follow remaining instructions on the screen to clean up data, view data, and download as a CSV.
+13. Give my repo a star as I continue to develop helpful updates and future applications!
