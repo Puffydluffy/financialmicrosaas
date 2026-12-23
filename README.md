@@ -34,6 +34,7 @@ I've included sample data for practice. None of this is a real bank statement, j
 
 # How To Download If You Don't Have Git Enabled
 
+0. Use a Windows PC.
 1. Go to the Green Code Button.
 2. Go to the "Download Zip" Button.
 3. On Windows, right click and click extract all.
