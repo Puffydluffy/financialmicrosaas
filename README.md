@@ -31,3 +31,17 @@ Processing in the browser by default. Data never leave your computer. CSV and Ex
 # Sample Data
 
 I've included sample data for practice. None of this is a real bank statement, just for anyone to practice with.
+
+# How To Download If You Don't Have Git Enabled
+
+1. Go to the Green Code Button.
+2. Go to the "Download Zip" Button.
+3. On Windows, right click and click extract all.
+4. There should be the extracted folder and then one folder that contains all the files. Right click the folder that contains all the files (make sure it is this folder and not the one above it) and click open in terminal.
+5. In your terminal, type npm install. This should install something called "node package manager". This is very common with JavaScript/TypeScript development. Wait for this step to complete.
+6. Type npm run dev. Wait until it says it's running.
+7. Type the localhost link exactly (including the http part) into your browser. This opens a local port that only runs on your PC (not running online).
+8. Confirm the site is running.
+9. To test, go to the folder that you extracted and go to the samples folder. Drag and drop a sample file from your country into the browser.
+10. Follow remaining instructions on the screen to clean up data, view data, and download as a CSV.
+11. Give my repo a star as I continue to develop helpful updates and future applications!
