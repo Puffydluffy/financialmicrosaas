@@ -3,6 +3,7 @@ import { join } from "node:path";
 import * as XLSX from "xlsx";
 import { describe, expect, it } from "vitest";
 import { analyze, detectDateFormat, extract, parseAmount, parseDate, toCsv } from ".";
+import { cleanMerchant } from "./normalize";
 import { decodeText, parseCsvText, parseSpreadsheet } from "./read";
 
 const sample = (name: string) =>
@@ -50,6 +51,59 @@ describe("parseDate", () => {
   ] as const)("%s (%s) -> %s", (input, fmt, expected) => expect(parseDate(input, fmt)).toBe(expected));
 });
 
+describe("cleanMerchant", () => {
+  it.each([
+    ["amazon*52Bq", "amazon"],
+    ["AMAZON.COM*AB12CD AMZN.COM/BILL WA", "AMAZON.COM"],
+    ["SQ *BLUE BOTTLE", "BLUE BOTTLE"],
+    ["PAYPAL *SPOTIFY", "SPOTIFY"],
+    ["TST* JOE'S DINER", "JOE'S DINER"],
+    ["PAYPAL *STORE*99", "STORE"],
+    ["POS PURCHASE SQ *BLUE BOTTLE", "BLUE BOTTLE"],
+    ["PAYPAL *", "PAYPAL"],
+    ["MOSQ*123", "MOSQ"],
+    ["GOOGLE *YOUTUBE", "GOOGLE YOUTUBE"],
+    ["Google*Storage", "Google Storage"],
+    ["GOOGLE *YouTubePremium g.co/helppay# CA", "GOOGLE YouTubePremium"],
+    ["GOOGLE *ADS*52Bq", "GOOGLE ADS"],
+    ["POS PURCHASE GOOGLE *YOUTUBE", "GOOGLE YOUTUBE"],
+    ["PAYPAL *GOOGLE *YOUTUBE", "GOOGLE YOUTUBE"],
+    ["GOOGLE *g.co/helppay# CA", "GOOGLE"],
+    ["GOOGLE *", "GOOGLE"],
+    ["NOTGOOGLE*123", "NOTGOOGLE"],
+    ["STARBUCKS STORE 1234", "STARBUCKS STORE 1234"],
+    ["*PENDING", "*PENDING"],
+    ["", ""],
+  ])("%s -> %s", (input, expected) => expect(cleanMerchant(input)).toBe(expected));
+
+  it("cleans payee and description, including wrapped lines, but not reference", () => {
+    const rows = [
+      ["Date", "Payee", "Description", "Reference", "Amount"],
+      ["2026-03-14", "Amazon*52Bq", "AMAZON*52Bq", "A*1", "-10.00"],
+      ["", "", "SEATTLE WA", "", ""],
+      ["2026-03-15", "Shell", "Fuel", "A*2", "-20.00"],
+    ];
+    expect(extract(rows, analyze(rows)).transactions).toMatchObject([
+      { payee: "Amazon", description: "AMAZON", reference: "A*1" },
+      { payee: "Shell", description: "Fuel", reference: "A*2" },
+    ]);
+  });
+});
+
+describe("Google charges, from file to download", () => {
+  it("cleans the exported CSV", () => {
+    const rows = parseCsvText(
+      "Date,Description,Amount\n03/14/2026,GOOGLE *YouTubePremium g.co/helppay# CA,-13.99\n03/15/2026,AMAZON*52Bq,-20.00\n",
+    );
+    const { transactions } = extract(rows, analyze(rows));
+    expect(toCsv(transactions, "qbo3", "MM/DD/YYYY").trim().split("\r\n")).toEqual([
+      "Date,Description,Amount",
+      "03/14/2026,GOOGLE YouTubePremium,-13.99",
+      "03/15/2026,AMAZON,-20.00",
+    ]);
+  });
+});
+
 describe("detectDateFormat", () => {
   it("is confident when a day exceeds 12", () => {
     expect(detectDateFormat(["01/03/2026", "15/03/2026"])).toEqual({ format: "DMY", confident: true });
@@ -85,6 +139,7 @@ describe("US Chase-style export", () => {
     const csv = toCsv(transactions, "qbo3", "MM/DD/YYYY").split("\r\n");
     expect(csv[0]).toBe("Date,Description,Amount");
     expect(csv[1]).toBe("03/02/2026,STARBUCKS STORE 1234 SEATTLE WA,-6.45");
+    expect(csv[4]).toBe("03/09/2026,AMAZON.COM,-1204.99");
     expect(csv[5]).toBe(`03/15/2026,"'=HYPERLINK(""http://evil"")",-1.00`);
   });
 });

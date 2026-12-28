@@ -152,3 +152,29 @@ export function parseDirection(raw: string): -1 | 1 | null {
   if (CREDIT_WORDS.has(s)) return 1;
   return null;
 }
+
+/** Payment processors that print their own name before the "*" and the real store after it (SQ = Square, TST = Toast, SP = Shopify). */
+const PROCESSOR_PREFIX = /(^|\s)(SQ|SQUARE|PAYPAL|PP|TST|TOAST|SP|SUMUP|ZETTLE_?)$/i;
+
+/** Google prints the product after the "*", often followed by a support link: "GOOGLE *YouTube g.co/helppay# CA". */
+const GOOGLE_PREFIX = /(?:^|\s)(GOOGLE)$/i;
+const GOOGLE_SUPPORT_LINK = /(^|\s)g\.co\/.*$/i;
+
+/**
+ * Drop the first "*" and everything after it ("AMAZON*52Bq" -> "AMAZON"), except after a payment processor,
+ * where the store name follows the "*" ("SQ *BLUE BOTTLE" -> "BLUE BOTTLE"),
+ * and Google, where both parts are kept ("GOOGLE *YOUTUBE" -> "GOOGLE YOUTUBE"). Never blanks out non-empty text.
+ */
+export function cleanMerchant(text: string): string {
+  const star = text.indexOf("*");
+  if (star < 0) return text;
+  const before = text.slice(0, star).trim();
+  if (!before) return text;
+  const after = text.slice(star).replace(/^[*\s]+/, "");
+
+  const google = GOOGLE_PREFIX.exec(before);
+  if (google) return `${google[1]} ${cleanMerchant(after).replace(GOOGLE_SUPPORT_LINK, "")}`.trim();
+
+  if (PROCESSOR_PREFIX.test(before)) return cleanMerchant(after) || before;
+  return before;
+}

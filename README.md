@@ -25,6 +25,9 @@ Processing in the browser by default. Data never leave your computer. CSV and Ex
 - Amounts: (45.00), 45.00-, 45.00 DR, £1,234.56, European 1.234,56, and separate debit/credit columns.
 - Junk rows: opening/closing balance rows and repeated page headers are dropped, and descriptions that wrap onto a
   second line are joined back together.
+- Merchant codes: in descriptions and payees, a * and everything after it is removed, so amazon*52Bq becomes amazon.
+  For payment processors like Square, PayPal and Toast, the store name is kept instead: SQ *BLUE BOTTLE becomes BLUE BOTTLE.
+  For Google, both parts are kept: GOOGLE *YOUTUBE becomes GOOGLE YOUTUBE.
 - Encodings: UTF-16 and older Windows exports.
 - Excel date cells are read correctly.
 
