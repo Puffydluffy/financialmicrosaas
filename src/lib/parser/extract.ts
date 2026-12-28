@@ -1,4 +1,4 @@
-import { parseAmount, parseDate, parseDirection } from "./normalize";
+import { parseAmount, parseDate, parseDirection, cleanMerchant } from "./normalize";
 import type { ExtractResult, Field, ParseConfig, Transaction } from "./types";
 
 const SUMMARY_ROW =
@@ -72,6 +72,12 @@ export function extract(rows: string[][], config: ParseConfig): ExtractResult {
       sourceRow: i + 1,
     });
     lastTxnRow = i;
+  }
+
+  // Done last so that wrapped continuation lines after a "*" are removed too.
+  for (const t of transactions) {
+    t.description = cleanMerchant(t.description);
+    t.payee = cleanMerchant(t.payee);
   }
 
   return { transactions, skipped };
