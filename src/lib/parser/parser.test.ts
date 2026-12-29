@@ -88,6 +88,19 @@ describe("cleanMerchant", () => {
       { payee: "Shell", description: "Fuel", reference: "A*2" },
     ]);
   });
+
+  it("keeps the original text, in the preview and the CSV, when cleaning is turned off", () => {
+    const rows = [
+      ["Date", "Payee", "Description", "Amount"],
+      ["2026-03-14", "Amazon*52Bq", "AMAZON*52Bq", "-10.00"],
+      ["", "", "SEATTLE WA", ""],
+    ];
+    const config = analyze(rows);
+    expect(config.cleanMerchants).toBe(true);
+    const { transactions } = extract(rows, { ...config, cleanMerchants: false });
+    expect(transactions).toMatchObject([{ payee: "Amazon*52Bq", description: "AMAZON*52Bq SEATTLE WA" }]);
+    expect(toCsv(transactions, "qbo3", "MM/DD/YYYY")).toContain("03/14/2026,AMAZON*52Bq SEATTLE WA,-10.00");
+  });
 });
 
 describe("Google charges, from file to download", () => {

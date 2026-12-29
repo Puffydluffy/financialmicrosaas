@@ -40,6 +40,8 @@ export interface ParseConfig {
   decimalComma: boolean;
   /** Flip every sign, e.g. for credit card exports where charges are positive. */
   invertSigns: boolean;
+  /** Strip "*" codes from descriptions and payees (AMAZON*52Bq -> AMAZON). False keeps the bank's original text. */
+  cleanMerchants: boolean;
 }
 
 export interface Transaction {

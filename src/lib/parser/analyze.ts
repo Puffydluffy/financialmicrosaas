@@ -204,6 +204,7 @@ export function analyze(rows: string[][]): ParseConfig {
     dateFormatConfident: confident,
     decimalComma,
     invertSigns: false,
+    cleanMerchants: true,
   };
 }
 

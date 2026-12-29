@@ -231,6 +231,28 @@ export default function Converter() {
               <Stat label="Money out" value={fmtMoney(sums.moneyOut)} tone="out" />
               <Stat label="Net" value={fmtMoney(sums.net)} />
             </div>
+            <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              <span className="text-slate-600">Merchant names</span>
+              <div role="group" aria-label="Merchant names" className="inline-flex overflow-hidden rounded-lg border border-slate-300">
+                {[
+                  { label: "Cleaned up", value: true },
+                  { label: "Original", value: false },
+                ].map(({ label, value }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={config.cleanMerchants === value}
+                    onClick={() => setConfig({ ...config, cleanMerchants: value })}
+                    className={`px-3 py-1.5 ${
+                      config.cleanMerchants === value ? "bg-slate-900 text-white" : "bg-white text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs text-slate-500">Your download will match the version shown here.</span>
+            </div>
             <div className="max-h-96 overflow-auto rounded-lg border border-slate-200">
               <table className="min-w-full text-sm">
                 <thead className="sticky top-0 bg-slate-50 text-left">

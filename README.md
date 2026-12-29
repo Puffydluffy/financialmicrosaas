@@ -28,6 +28,7 @@ Processing in the browser by default. Data never leave your computer. CSV and Ex
 - Merchant codes: in descriptions and payees, a * and everything after it is removed, so amazon*52Bq becomes amazon.
   For payment processors like Square, PayPal and Toast, the store name is kept instead: SQ *BLUE BOTTLE becomes BLUE BOTTLE.
   For Google, both parts are kept: GOOGLE *YOUTUBE becomes GOOGLE YOUTUBE.
+  Use the Cleaned up / Original buttons above the preview to switch this on or off. The download matches the version shown.
 - Encodings: UTF-16 and older Windows exports.
 - Excel date cells are read correctly.
 

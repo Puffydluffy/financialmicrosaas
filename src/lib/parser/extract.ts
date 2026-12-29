@@ -75,9 +75,11 @@ export function extract(rows: string[][], config: ParseConfig): ExtractResult {
   }
 
   // Done last so that wrapped continuation lines after a "*" are removed too.
-  for (const t of transactions) {
-    t.description = cleanMerchant(t.description);
-    t.payee = cleanMerchant(t.payee);
+  if (config.cleanMerchants) {
+    for (const t of transactions) {
+      t.description = cleanMerchant(t.description);
+      t.payee = cleanMerchant(t.payee);
+    }
   }
 
   return { transactions, skipped };
